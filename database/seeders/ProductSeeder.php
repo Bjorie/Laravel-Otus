@@ -4,8 +4,9 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Ramsey\Uuid\Type\Decimal;
+use Ramsey\Uuid\Type\Decimal;   
 use Illuminate\Support\Facades\DB;
+use App\Models\Product;
 
 class ProductSeeder extends Seeder
 {
@@ -14,21 +15,7 @@ class ProductSeeder extends Seeder
      */
     public function run(): void
     {
-      //
-
-        DB::table('products')->insert([
-            [
-                'created_at' => now(), 'updated_at' => now(),
-                'name' => 'Лопата садовая',
-                'price' => 100
-            ],
-            [
-                'created_at' => now(), 'updated_at' => now(),
-                'name' => 'Лопата Штыковая',
-                'price' => 200
-            ]
-        ]);
-
+        Product::factory()->count(10)->create();
 
     }
 }

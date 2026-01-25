@@ -7,7 +7,7 @@
 <body>
 
 
-    <?= //phpinfo() ?>
+
 
 
 </body>

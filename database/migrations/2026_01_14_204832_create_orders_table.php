@@ -48,6 +48,7 @@ return new class extends Migration
             $table->foreign('order_id')->references('id')->on('orders');
             $table->string(column: 'name');
             $table->bigInteger('product_id')->unsigned();
+            $table->foreign('product_id')->references('id')->on('products');
             $table->decimal('price', 10, 2)->default(0.00);
             $table->decimal('price_with_discount', 10, 2)->default(0.00);
             $table->integer(column: 'quantity');
