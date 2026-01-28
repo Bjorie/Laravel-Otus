@@ -32,12 +32,14 @@ Route::get(uri: "/orders",action: function () : string {
 Route::get(uri: '/orders/create', action: function () : string {
     
     $order = new Order();
+
     $order->user_id = 1;
     $order->total_amount = 100.20;
     $order->delivery_address = 'Тестовый';
     $order->comment_order = 'Тестовый заказ';
     $order->save();
-    
+   
+
     return 'done';
 
 });
