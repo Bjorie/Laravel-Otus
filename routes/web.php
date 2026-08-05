@@ -1,75 +1,41 @@
 <?php
 
+use App\Http\Controllers\Admin\PageController;
+use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-use App\Models\User;
-use App\Models\Order;
-use App\Models\Product;
-use App\Models\Basket;
-
 
 Route::get('/', function () {
-    return view('index');
+    return view('welcome');
 });
 
-//Route::view(uri: "/", view: "index");
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
 
-//Route::view(uri: "/second", view: "second");
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])
+        ->name('profile.edit');
 
-Route::view(uri: "/register", view: "register");
+    Route::patch('/profile', [ProfileController::class, 'update'])
+        ->name('profile.update');
 
-Route::view(uri: "/profile", view: "profile");
+    Route::delete('/profile', [ProfileController::class, 'destroy'])
+        ->name('profile.destroy');
 
-Route::view(uri: "/about", view: "about");
+    Route::prefix('admin')
+        ->name('admin.')
+        ->group(function () {
+            Route::get('/', function () {
+                return redirect()->route('admin.pages.index');
+            })->name('index');
 
-Route::get(uri: "/orders",action: function () : string {    
+            Route::resource('pages', PageController::class)
+                ->except('show');
 
-    $orders = Order::all();
-    dump($orders);
-
-    return '';
+            Route::resource('products', ProductController::class)
+                ->except('show');
+        });
 });
 
-Route::get(uri: '/orders/create', action: function () : string {
-    
-    $order = new Order();
-
-    $order->user_id = 1;
-    $order->total_amount = 100.20;
-    $order->delivery_address = 'Тестовый';
-    $order->comment_order = 'Тестовый заказ';
-    $order->save();
-   
-
-    return 'done';
-
-});
-
-Route::get(uri: '/orders/edit/{order}', action: function (Order $order) : string {
-
-    $order->delete();
-    return 'delete';
-
-});
-
-
-Route::get(uri: '/product/factory', action: function () : string {
-
-$product = Product::factory()->make();
-dd($product,$product['name']);
-return '';
-});
-
-
-Route::get(uri: '/orders/get', action: function () : string {
-
-$orders = User::find(1)->orders;
-
-    foreach ($orders as $order) {
-    // ...
-        dump($order);
-    }
-
-    return 'get order';
-
-});
-
+require __DIR__.'/auth.php';
