@@ -23,9 +23,11 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
 
-    Route::prefix('admin')
+    Route::middleware('can:admin')
+        ->prefix('admin')
         ->name('admin.')
         ->group(function () {
+
             Route::get('/', function () {
                 return redirect()->route('admin.pages.index');
             })->name('index');

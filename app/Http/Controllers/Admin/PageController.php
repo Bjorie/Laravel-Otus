@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Page;
-use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
+use App\Http\Requests\StorePageRequest;
+use App\Http\Requests\UpdatePageRequest;
 
 class PageController extends Controller
 {
@@ -21,20 +21,9 @@ class PageController extends Controller
         return view('admin.pages.create');
     }
 
-    public function store(Request $request)
+    public function store(StorePageRequest $request)
     {
-        $validated = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
-            'slug' => [
-                'required',
-                'string',
-                'max:255',
-                Rule::unique('pages', 'slug'),
-            ],
-            'content' => ['nullable', 'string'],
-        ]);
-
-        Page::create($validated);
+        Page::create($request->validated());
 
         return redirect()
             ->route('admin.pages.index')
@@ -46,20 +35,9 @@ class PageController extends Controller
         return view('admin.pages.edit', compact('page'));
     }
 
-    public function update(Request $request, Page $page)
+    public function update(UpdatePageRequest $request, Page $page)
     {
-        $validated = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
-            'slug' => [
-                'required',
-                'string',
-                'max:255',
-                Rule::unique('pages', 'slug')->ignore($page->id),
-            ],
-            'content' => ['nullable', 'string'],
-        ]);
-
-        $page->update($validated);
+        $page->update($request->validated());
 
         return redirect()
             ->route('admin.pages.index')

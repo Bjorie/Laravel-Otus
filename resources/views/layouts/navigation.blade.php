@@ -21,7 +21,8 @@
                     >
                         Главная
                     </x-nav-link>
-
+                    
+                @can('admin')
                     <x-nav-link
                         :href="route('admin.pages.index')"
                         :active="request()->routeIs('admin.pages.*')"
@@ -35,6 +36,7 @@
                     >
                         Товары
                     </x-nav-link>
+                @endcan
                 </div>
             </div>
 
@@ -161,6 +163,7 @@
                 Главная
             </x-responsive-nav-link>
 
+        @can('admin')            
             <x-responsive-nav-link
                 :href="route('admin.pages.index')"
                 :active="request()->routeIs('admin.pages.*')"
@@ -174,6 +177,7 @@
             >
                 Товары
             </x-responsive-nav-link>
+        @endcan
         </div>
 
         <div class="pt-4 pb-1 border-t border-gray-200 dark:border-gray-600">
