@@ -23,7 +23,9 @@ class PageController extends Controller
 
     public function store(StorePageRequest $request)
     {
-        Page::create($request->validated());
+        $request->user()
+            ->pages()
+            ->create($request->validated());
 
         return redirect()
             ->route('admin.pages.index')

@@ -21,6 +21,12 @@
                     >
                         Главная
                     </x-nav-link>
+                    <x-nav-link
+                        :href="route('my.pages.index')"
+                        :active="request()->routeIs('my.pages.*')"
+                    >
+                        Мои страницы
+                    </x-nav-link>
                     
                 @can('admin')
                     <x-nav-link
@@ -162,7 +168,12 @@
             >
                 Главная
             </x-responsive-nav-link>
-
+            <x-responsive-nav-link
+                :href="route('my.pages.index')"
+                :active="request()->routeIs('my.pages.*')"
+            >
+                Мои страницы
+            </x-responsive-nav-link>
         @can('admin')            
             <x-responsive-nav-link
                 :href="route('admin.pages.index')"
