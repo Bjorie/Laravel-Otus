@@ -19,6 +19,9 @@
 /storage/*.key
 /storage/pail
 /vendor
+/app/Models.zip
+/database/migrations.zip
+/resources.zip
 Homestead.json
 Homestead.yaml
 Thumbs.db
