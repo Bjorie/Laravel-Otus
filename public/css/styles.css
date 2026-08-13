@@ -1,0 +1,12 @@
+main { 
+    
+    -webkit-box-flex: 1;
+    -ms-flex: 1 0 auto;
+    flex: 1 0 auto;
+    min-height: 950px;
+}
+
+.license {
+    display: block;
+    margin-bottom: 20px;
+}
